@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dart analyze *)",
+      "Bash(flutter pub *)",
+      "Bash(flutter analyze *)",
+      "Bash(Get-ChildItem -Recurse -Depth 0 \"c:\\\\Users\\\\cash1\\\\Dev\\\\stitched\\\\Aptitude\")",
+      "Bash(Select-Object FullName, Mode)",
+      "Bash(Format-Table -AutoSize)",
+      "PowerShell(New-Item -ItemType Directory -Path \"c:\\\\Users\\\\cash1\\\\Dev\\\\stitched\\\\Aptitude\\\\lib\\\\core\\\\services\" -Force)",
+      "PowerShell(New-Item -ItemType Directory -Path \"c:\\\\Users\\\\cash1\\\\Dev\\\\stitched\\\\Aptitude\\\\lib\\\\features\\\\ai\\\\domain\\\\entities\" -Force)",
+      "PowerShell(New-Item -ItemType Directory -Path \"c:\\\\Users\\\\cash1\\\\Dev\\\\stitched\\\\Aptitude\\\\lib\\\\features\\\\ai\\\\domain\\\\repositories\" -Force)",
+      "PowerShell(New-Item -ItemType Directory -Path \"c:\\\\Users\\\\cash1\\\\Dev\\\\stitched\\\\Aptitude\\\\lib\\\\features\\\\ai\\\\data\\\\datasources\" -Force)",
+      "PowerShell(New-Item -ItemType Directory -Path \"c:\\\\Users\\\\cash1\\\\Dev\\\\stitched\\\\Aptitude\\\\lib\\\\features\\\\ai\\\\data\\\\repositories\" -Force)",
+      "PowerShell(New-Item -ItemType Directory -Path \"c:\\\\Users\\\\cash1\\\\Dev\\\\stitched\\\\Aptitude\\\\lib\\\\features\\\\ai\\\\presentation\\\\providers\" -Force)",
+      "PowerShell(New-Item -ItemType Directory -Path \"c:\\\\Users\\\\cash1\\\\Dev\\\\stitched\\\\Aptitude\\\\lib\\\\features\\\\location\\\\presentation\\\\providers\" -Force)"
+    ]
+  }
+}
