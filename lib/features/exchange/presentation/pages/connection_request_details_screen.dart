@@ -39,7 +39,7 @@ class ConnectionRequestDetailsScreen extends StatelessWidget {
                 CircleAvatar(
                   radius: 32,
                   backgroundColor: AppColors.primary.withValues(alpha: 0.1),
-                  child: Text(requesterName[0], style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppColors.primary)),
+                  child: Text(requesterName.isNotEmpty ? requesterName[0] : '?', style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppColors.primary)),
                 ),
                 const SizedBox(width: 16),
                 Expanded(

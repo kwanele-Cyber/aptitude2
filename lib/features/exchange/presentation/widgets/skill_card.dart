@@ -51,7 +51,7 @@ class SkillCard extends StatelessWidget {
                         backgroundImage: skill.imageUrl != null ? NetworkImage(skill.imageUrl!) : null,
                         child: skill.imageUrl == null
                             ? Text(
-                                skill.mentorName[0],
+                                skill.mentorName.isNotEmpty ? skill.mentorName[0] : '?',
                                 style: const TextStyle(
                                   color: AppColors.primary,
                                   fontWeight: FontWeight.bold,

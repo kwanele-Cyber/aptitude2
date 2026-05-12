@@ -19,7 +19,10 @@
       "Bash(gh auth *)",
       "Bash(git remote *)",
       "mcp__dart__add_roots",
-      "mcp__dart__analyze_files"
+      "mcp__dart__analyze_files",
+      "Bash(Get-ChildItem \"c:\\\\Users\\\\cash1\\\\Dev\\\\stitched\\\\Aptitude\\\\lib\\\\features\\\\exchange\\\\presentation\\\\widgets\\\\skill_card.dart\")",
+      "Bash(Select-Object Length)",
+      "Bash(git checkout *)"
     ]
   }
 }
