@@ -7,17 +7,23 @@ abstract class SessionRemoteDataSource {
   Future<void> scheduleSession(SessionModel session);
   Future<void> updateSessionStatus(String sessionId, String status);
   Future<void> verifyAttendance(String sessionId);
-  Future<SessionModel> createSession(String agreementId, String userId1, String userId2);
+  Future<SessionModel> createSession(
+    String agreementId,
+    String userId1,
+    String userId2,
+  );
   Future<void> markSessionReady(String sessionId, String userId);
   Future<SessionModel> endSession(String sessionId);
   Stream<SessionModel> streamSession(String sessionId);
+
+  Future<SessionModel> startSession(String sessionId);
 }
 
 class SessionRemoteDataSourceImpl implements SessionRemoteDataSource {
   final DatabaseReference _db;
 
   SessionRemoteDataSourceImpl({DatabaseReference? db})
-      : _db = db ?? FirebaseDatabase.instance.ref();
+    : _db = db ?? FirebaseDatabase.instance.ref();
 
   @override
   Future<List<SessionModel>> getSessions(String agreementId) async {
@@ -28,7 +34,8 @@ class SessionRemoteDataSourceImpl implements SessionRemoteDataSource {
     final data = Map<String, dynamic>.from(snapshot.value as Map);
     data.forEach((key, value) {
       final session = SessionModel.fromJson(
-        Map<String, dynamic>.from(value as Map), key,
+        Map<String, dynamic>.from(value as Map),
+        key,
       );
       if (session.agreementId == agreementId) {
         sessions.add(session);
@@ -54,7 +61,11 @@ class SessionRemoteDataSourceImpl implements SessionRemoteDataSource {
   }
 
   @override
-  Future<SessionModel> createSession(String agreementId, String userId1, String userId2) async {
+  Future<SessionModel> createSession(
+    String agreementId,
+    String userId1,
+    String userId2,
+  ) async {
     final session = SessionModel(
       id: '',
       agreementId: agreementId,
@@ -69,19 +80,18 @@ class SessionRemoteDataSourceImpl implements SessionRemoteDataSource {
     );
     final ref = _db.child('sessions').push();
     await ref.set(session.toJson());
-    return SessionModel.fromJson(
-      {
-        ...session.toJson(),
-        'startTime': session.startTime.toIso8601String(),
-        'endTime': session.endTime.toIso8601String(),
-      },
-      ref.key!,
-    );
+    return SessionModel.fromJson({
+      ...session.toJson(),
+      'startTime': session.startTime.toIso8601String(),
+      'endTime': session.endTime.toIso8601String(),
+    }, ref.key!);
   }
 
   @override
   Future<void> markSessionReady(String sessionId, String userId) async {
-    await _db.child('sessions/$sessionId/participantReadiness/$userId').set(true);
+    await _db
+        .child('sessions/$sessionId/participantReadiness/$userId')
+        .set(true);
   }
 
   @override
@@ -128,5 +138,23 @@ class SessionRemoteDataSourceImpl implements SessionRemoteDataSource {
         sessionId,
       );
     });
+  }
+
+  @override
+  Future<SessionModel> startSession(String sessionId) async {
+    final startTime = DateTime.now().toIso8601String();
+    await _db.child('sessions/$sessionId').update({
+      'status': 'active',
+      'startTime': startTime,
+    });
+
+    final snapshot = await _db.child('sessions/$sessionId').get();
+    if (snapshot.exists && snapshot.value is Map) {
+      return SessionModel.fromJson(
+        Map<String, dynamic>.from(snapshot.value as Map),
+        sessionId,
+      );
+    }
+    throw Exception('Session not found after starting');
   }
 }

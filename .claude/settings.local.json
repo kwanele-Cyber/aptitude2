@@ -13,7 +13,13 @@
       "PowerShell(New-Item -ItemType Directory -Path \"c:\\\\Users\\\\cash1\\\\Dev\\\\stitched\\\\Aptitude\\\\lib\\\\features\\\\ai\\\\data\\\\datasources\" -Force)",
       "PowerShell(New-Item -ItemType Directory -Path \"c:\\\\Users\\\\cash1\\\\Dev\\\\stitched\\\\Aptitude\\\\lib\\\\features\\\\ai\\\\data\\\\repositories\" -Force)",
       "PowerShell(New-Item -ItemType Directory -Path \"c:\\\\Users\\\\cash1\\\\Dev\\\\stitched\\\\Aptitude\\\\lib\\\\features\\\\ai\\\\presentation\\\\providers\" -Force)",
-      "PowerShell(New-Item -ItemType Directory -Path \"c:\\\\Users\\\\cash1\\\\Dev\\\\stitched\\\\Aptitude\\\\lib\\\\features\\\\location\\\\presentation\\\\providers\" -Force)"
+      "PowerShell(New-Item -ItemType Directory -Path \"c:\\\\Users\\\\cash1\\\\Dev\\\\stitched\\\\Aptitude\\\\lib\\\\features\\\\location\\\\presentation\\\\providers\" -Force)",
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(gh auth *)",
+      "Bash(git remote *)",
+      "mcp__dart__add_roots",
+      "mcp__dart__analyze_files"
     ]
   }
 }

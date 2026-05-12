@@ -12,7 +12,9 @@ class SessionRepositoryImpl implements ISessionRepository {
   SessionRepositoryImpl({required this.remoteDataSource});
 
   @override
-  Future<Either<Failure, List<SessionEntity>>> getSessions(String agreementId) async {
+  Future<Either<Failure, List<SessionEntity>>> getSessions(
+    String agreementId,
+  ) async {
     try {
       final sessions = await remoteDataSource.getSessions(agreementId);
       return Right(sessions);
@@ -46,7 +48,10 @@ class SessionRepositoryImpl implements ISessionRepository {
   }
 
   @override
-  Future<Either<Failure, void>> updateSessionStatus(String sessionId, String status) async {
+  Future<Either<Failure, void>> updateSessionStatus(
+    String sessionId,
+    String status,
+  ) async {
     try {
       await remoteDataSource.updateSessionStatus(sessionId, status);
       return const Right(null);
@@ -61,14 +66,24 @@ class SessionRepositoryImpl implements ISessionRepository {
       await remoteDataSource.verifyAttendance(sessionId);
       return const Right(null);
     } catch (e) {
-      return Left(ServerFailure('Failed to verify attendance: ${e.toString()}'));
+      return Left(
+        ServerFailure('Failed to verify attendance: ${e.toString()}'),
+      );
     }
   }
 
   @override
-  Future<Either<Failure, SessionEntity>> createSession(String agreementId, String userId1, String userId2) async {
+  Future<Either<Failure, SessionEntity>> createSession(
+    String agreementId,
+    String userId1,
+    String userId2,
+  ) async {
     try {
-      final session = await remoteDataSource.createSession(agreementId, userId1, userId2);
+      final session = await remoteDataSource.createSession(
+        agreementId,
+        userId1,
+        userId2,
+      );
       return Right(session);
     } catch (e) {
       return Left(ServerFailure('Failed to create session: ${e.toString()}'));
@@ -76,12 +91,17 @@ class SessionRepositoryImpl implements ISessionRepository {
   }
 
   @override
-  Future<Either<Failure, void>> markSessionReady(String sessionId, String userId) async {
+  Future<Either<Failure, void>> markSessionReady(
+    String sessionId,
+    String userId,
+  ) async {
     try {
       await remoteDataSource.markSessionReady(sessionId, userId);
       return const Right(null);
     } catch (e) {
-      return Left(ServerFailure('Failed to mark session ready: ${e.toString()}'));
+      return Left(
+        ServerFailure('Failed to mark session ready: ${e.toString()}'),
+      );
     }
   }
 
@@ -97,10 +117,21 @@ class SessionRepositoryImpl implements ISessionRepository {
 
   @override
   Stream<Either<Failure, SessionEntity>> streamSession(String sessionId) {
-    return remoteDataSource.streamSession(sessionId).map(
-      (session) => Right<Failure, SessionEntity>(session),
-    ).handleError(
-      (e) => Left<Failure, SessionEntity>(ServerFailure(e.toString())),
-    );
+    return remoteDataSource
+        .streamSession(sessionId)
+        .map((session) => Right<Failure, SessionEntity>(session))
+        .handleError(
+          (e) => Left<Failure, SessionEntity>(ServerFailure(e.toString())),
+        );
+  }
+
+  @override
+  Future<Either<Failure, SessionEntity>> startSession(String sessionId) async {
+    try {
+      final session = await remoteDataSource.startSession(sessionId);
+      return Right(session);
+    } catch (e) {
+      return Left(ServerFailure('Failed to start session: ${e.toString()}'));
+    }
   }
 }

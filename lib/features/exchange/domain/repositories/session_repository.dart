@@ -11,5 +11,6 @@ abstract class ISessionRepository {
   Future<Either<Failure, SessionEntity>> createSession(String agreementId, String userId1, String userId2);
   Future<Either<Failure, void>> markSessionReady(String sessionId, String userId);
   Future<Either<Failure, SessionEntity>> endSession(String sessionId);
+  Future<Either<Failure, SessionEntity>> startSession(String sessionId);
   Stream<Either<Failure, SessionEntity>> streamSession(String sessionId);
 }
